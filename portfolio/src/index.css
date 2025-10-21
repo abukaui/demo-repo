@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base theme tokens */
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --fg: 17 24 39; /* gray-900 */
+  }
+  :root[class~="dark"] {
+    --bg: 17 24 39;
+    --fg: 243 244 246; /* gray-100 */
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-[rgb(var(--bg))] text-[rgb(var(--fg))] antialiased;
+  }
+}
+
+/* Reusable components */
+@layer components {
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-white shadow hover:bg-brand-dark transition;
+  }
+  .section {
+    @apply container-px mx-auto max-w-6xl py-16 sm:py-20;
+  }
+}
